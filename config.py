@@ -1,0 +1,3 @@
+WORKING_DIRECTORY='coding_agent/'
+MODEL='gpt-oss:120b'
+MAX_ITERATIONS=50

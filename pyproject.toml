@@ -1,0 +1,13 @@
+[project]
+name = "small-coding-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "dotenv>=0.9.9",
+    "ollama>=0.6.2",
+    "pygame>=2.6.1",
+    "rich>=15.0.0",
+    "textual>=8.2.7",
+]
