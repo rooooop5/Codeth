@@ -26,7 +26,7 @@ def main():
 
     parser = argparse.ArgumentParser(prog="codeth", description="A sandboxed coding agent.")
     parser.add_argument(
-        "working_directory", default=config.WORKING_DIRECTORY, help="Directory the agent is sandboxed to"
+        "--dir", default=config.WORKING_DIRECTORY, help="Directory the agent is sandboxed to"
     )
     parser.add_argument("--model", default=config.MODEL, help="Ollama model to use")
     parser.add_argument(
@@ -35,13 +35,13 @@ def main():
     parser.add_argument("--verbose", action="store_true", help="Show every tool call and its arguments")
     args = parser.parse_args()
 
-    system_prompt = SYSTEM_PROMPT_TEMPLATE.format(working_directory=args.working_directory)
+    system_prompt = SYSTEM_PROMPT_TEMPLATE.format(working_directory=args.dir)
 
     client = ollama.Client(host=os.getenv("OLLAMA_HOST"))
 
     codeth = Codeth(
         client=client,
-        working_directory=args.working_directory,
+        working_directory=args.dir,
         system_prompt=system_prompt,
         model=args.model,
         iterations=int(args.iterations),
